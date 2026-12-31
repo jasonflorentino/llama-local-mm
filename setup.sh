@@ -151,6 +151,7 @@ replace_token "$nginx_tmp" "__LISTEN_PORT__" "$LISTEN_PORT"
 replace_token "$nginx_tmp" "__LLAMA_PORT__" "$LLAMA_PORT"
 
 echo "Installing the llama-server boot service..."
+mkdir -p "$(dirname "$INSTALL_DIR")"
 sudo install -d -m 755 "$INSTALL_DIR"
 sudo install -m 755 bin/run-llama-server.sh "$RUNNER_PATH"
 sudo install -m 644 etc/webui-config.json "$WEBUI_CONFIG_PATH"
